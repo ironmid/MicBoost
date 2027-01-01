@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);WFO5001</NoWarn>
+    <ApplicationIcon>assets\logo.ico</ApplicationIcon>
+    <DefaultItemExcludes>$(DefaultItemExcludes);native\**</DefaultItemExcludes>
+    <DenoiseDll>native\target\release\micboost_denoise.dll</DenoiseDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(DenoiseDll)" Link="micboost_denoise.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="BuildDenoiser" BeforeTargets="BeforeBuild" Inputs="native\src\lib.rs;native\Cargo.toml;native\Cargo.lock;native\.cargo\config.toml" Outputs="$(DenoiseDll)">
+    <Exec Command="cargo build --release --locked" WorkingDirectory="native" />
+  </Target>
+</Project>
